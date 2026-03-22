@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+#BD de origen de los datos
+  db_source:
+    image: postgres:latest
+    container_name: db_produccion
+    environment:
+      POSTGRES_USER: usuarios_prod
+      POSTGRES_PASSWORD: password_prod 
+      POSTGRES_DB: ventas_prod
+    ports:
+      - "5433:5432"
+
+#BD de destino de los datos
+  db_destination:
+    image: postgres:latest
+    container_name: db_analitica
+    environment:
+      POSTGRES_USER: usuarios_data
+      POSTGRES_PASSWORD: password_data 
+      POSTGRES_DB: data_warehouse
+    ports:
+      - "5434:5432"
